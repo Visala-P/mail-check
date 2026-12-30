@@ -26,7 +26,7 @@ jobs:
           if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
           if [ -f ats-search/backend/requirements.txt ]; then pip install -r ats-search/backend/requirements.txt; fi
 
-      - name: Run mail check
+            - name: Run mail check
         env:
           USE_AWS_SECRETS: "false"
           AISUBREVIEW_TENANT_ID: ${{ secrets.AISUBREVIEW_TENANT_ID }}
@@ -34,4 +34,8 @@ jobs:
           AISUBREVIEW_CLIENT_SECRET: ${{ secrets.AISUBREVIEW_CLIENT_SECRET }}
           AISUBREVIEW_REDIRECT_URI: ${{ secrets.AISUBREVIEW_REDIRECT_URI }}
           AISUBREVIEW_USER_EMAIL: ${{ secrets.AISUBREVIEW_USER_EMAIL }}
-        run: python check_mails.py
+        run: |
+          START_DATE=$(date -u -d "yesterday" +%Y-%m-%d)
+          END_DATE=$(date -u +%Y-%m-%d)
+          python check_mails.py "$START_DATE" "$END_DATE"
+
