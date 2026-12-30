@@ -313,9 +313,8 @@ def load_configuration(required_aws_keys=None) -> dict:
 
     global _result, _aws_secret_keys
 
-    with _lock:
+        with _lock:
 
-        # Configuration may already have been loaded by another module.
         if _result is not None:
             if required_aws_keys:
                 source_label = (
@@ -336,7 +335,8 @@ def load_configuration(required_aws_keys=None) -> dict:
 
         _read_dotenv()
 
-                if not _flag("USE_AWS_SECRETS", True):
+        if not _flag("USE_AWS_SECRETS", True):
+
             for source, target in SECRET_KEY_ALIASES.items():
                 if source in os.environ and target not in os.environ:
                     os.environ[target] = os.environ[source]
