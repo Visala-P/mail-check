@@ -1,0 +1,15 @@
+# Copy these lines into a file named .env (never commit it) and fill in your values.
+OPENSEARCH_URL=https://localhost:9200
+OPENSEARCH_USER=
+OPENSEARCH_PASSWORD=
+OPENSEARCH_INSECURE_TLS=false
+# Index names exactly as shown in OpenSearch Dashboards
+OPENSEARCH_INDICES=candidates,jobs
+
+PGHOST=localhost
+PGPORT=5432
+PGDATABASE=
+PGUSER=
+PGPASSWORD=
+
+PORT=3000

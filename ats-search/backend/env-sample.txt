@@ -1,0 +1,19 @@
+# Copy these lines into a file named ".env" in this folder and fill them in.
+# Never commit .env or share the passwords.
+OPENSEARCH_URL=https://localhost:9200
+OPENSEARCH_USER=aios_app
+OPENSEARCH_PASSWORD=
+# set to false only for self-signed certificates (testing)
+OPENSEARCH_VERIFY_CERTS=true
+CANDIDATE_INDEX=candidate_index
+JOB_INDEX=job_index
+
+PGHOST=localhost
+PGPORT=5432
+PGDATABASE=
+PGUSER=
+PGPASSWORD=
+# Postgres master tables used for the click-to-view-details call
+CANDIDATE_TABLE=candidates
+JOB_TABLE=jobs
+ID_COLUMN=id

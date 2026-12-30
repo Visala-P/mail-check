@@ -1,0 +1,14 @@
+# Copy these lines into a file named .env (never commit it).
+# Mailbox credentials stay in AWS Secrets Manager.
+AWS_SECRET_NAME=prod/aisub/env
+AWS_DEFAULT_REGION=us-east-1
+
+# Local PostgreSQL for break tracking
+PGHOST=localhost
+PGPORT=5432
+PGDATABASE=breaks_db
+PGUSER=break_app
+PGPASSWORD=
+
+WORKER_MAX_WORKERS=1
+WORKER_TIMEZONE=Asia/Kolkata

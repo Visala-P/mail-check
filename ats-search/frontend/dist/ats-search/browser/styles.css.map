@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/styles.css"],
+  "sourcesContent": ["body { font-family: system-ui, sans-serif; margin: 0; background: #f5f6f8; color: #222; }\n"],
+  "mappings": ";AAAA;AAAO,eAAa,SAAS,EAAE;AAAY,UAAQ;AAAG,cAAY;AAAS,SAAO;AAAM;",
+  "names": []
+}

@@ -1,0 +1,14 @@
+.env
+*token*.json
+daily_state.json
+daily.log
+__pycache__/
+*.pyc
+.venv
+/venv
+.idea/
+.claude/
+*.zip
+node_modules/
+*.egg-info/
+.pytest_cache/
