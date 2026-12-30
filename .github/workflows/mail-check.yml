@@ -38,3 +38,4 @@ jobs:
           START_DATE=$(date -u -d "yesterday" +%Y-%m-%d)
           END_DATE=$(date -u +%Y-%m-%d)
           python check_mails.py "$START_DATE" "$END_DATE"
+
