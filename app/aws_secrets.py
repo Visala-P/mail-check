@@ -328,21 +328,21 @@ def load_configuration(required_aws_keys=None) -> dict:
  
         _read_dotenv()
  
-             if not _flag("USE_AWS_SECRETS", True):
-         for source, target in SECRET_KEY_ALIASES.items():
-             if source in os.environ and target not in os.environ:
-                 os.environ[target] = os.environ[source]
+        if not _flag("USE_AWS_SECRETS", True):
+            for source, target in SECRET_KEY_ALIASES.items():
+                if source in os.environ and target not in os.environ:
+                    os.environ[target] = os.environ[source]
 
-         env_snapshot = dict(os.environ)
-         _validate_required_keys(required_aws_keys, env_snapshot)
-         effective = _effective_secret_values(env_snapshot)
-         _aws_secret_keys = {
-             key
-             for key, value in effective.items()
-             if value is not None and str(value).strip()
-         }
+            env_snapshot = dict(os.environ)
+            _validate_required_keys(required_aws_keys, env_snapshot)
+            effective = _effective_secret_values(env_snapshot)
+            _aws_secret_keys = {
+                key
+                for key, value in effective.items()
+                if value is not None and str(value).strip()
+            }
 
-         _result = {
+            _result = {
              "source": "env",
              "secret": None,
              "region": None,
