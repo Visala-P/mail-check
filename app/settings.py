@@ -3,9 +3,9 @@ app/settings.py
 ---------------
 One place for every setting the project uses.
 
-Mailbox credentials come ONLY from AWS Secrets Manager (validated by
-app.aws_secrets). Worker tuning values may come from AWS, .env or the
-environment.
+Mailbox credentials come from AWS Secrets Manager by default, or the
+environment when USE_AWS_SECRETS is false. Worker tuning values may come
+from AWS, .env or the environment.
 """
 
 from __future__ import annotations
@@ -25,13 +25,13 @@ logger = logging.getLogger(__name__)
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
-# These must exist, non-empty, in the AWS secret. .env cannot satisfy them.
-REQUIRED_AWS_KEYS = (
-    "AIREPORTS_TENANT_ID",
-    "AIREPORTS_CLIENT_ID",
-    "AIREPORTS_CLIENT_SECRET",
-    "AIREPORTS_REDIRECT_URI",
-    "AIREPORTS_USER_EMAIL",
+# These must be present and non-empty in the selected configuration source.
+REQUIRED_CONFIG_KEYS = (
+    "AISUBREVIEW_TENANT_ID",
+    "AISUBREVIEW_CLIENT_ID",
+    "AISUBREVIEW_CLIENT_SECRET",
+    "AISUBREVIEW_REDIRECT_URI",
+    "AISUBREVIEW_USER_EMAIL",
 )
 
 
@@ -93,10 +93,10 @@ _lock = threading.Lock()
 
 
 def get_settings() -> Settings:
-    """Load configuration once (AWS first) and return typed settings.
+    """Load configuration once and return typed settings.
 
-    Raises SecretsConfigError if AWS cannot be read or a required key
-    is missing.
+    Raises SecretsConfigError if configuration cannot be loaded or a
+    required key is missing.
     """
     global _settings
 
@@ -104,15 +104,15 @@ def get_settings() -> Settings:
         if _settings is not None:
             return _settings
 
-        load_configuration(required_aws_keys=list(REQUIRED_AWS_KEYS))
+        load_configuration(required_aws_keys=list(REQUIRED_CONFIG_KEYS))
 
         env = os.environ
         _settings = Settings(
-            tenant_id=env["AIREPORTS_TENANT_ID"].strip(),
-            client_id=env["AIREPORTS_CLIENT_ID"].strip(),
-            client_secret=env["AIREPORTS_CLIENT_SECRET"].strip(),
-            redirect_uri=env["AIREPORTS_REDIRECT_URI"].strip(),
-            mailbox=env["AIREPORTS_USER_EMAIL"].strip(),
+            tenant_id=env["AISUBREVIEW_TENANT_ID"].strip(),
+            client_id=env["AISUBREVIEW_CLIENT_ID"].strip(),
+            client_secret=env["AISUBREVIEW_CLIENT_SECRET"].strip(),
+            redirect_uri=env["AISUBREVIEW_REDIRECT_URI"].strip(),
+            mailbox=env["AISUBREVIEW_USER_EMAIL"].strip(),
             token_file=Path(
                 (env.get("GRAPH_TOKEN_FILE") or "").strip()
                 or PROJECT_ROOT / "aireports_token.json"

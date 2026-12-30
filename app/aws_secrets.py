@@ -227,8 +227,7 @@ def _effective_secret_values(values: dict) -> dict:
  
 def _validate_required_keys(keys, secret_values: dict) -> None:
     """
-    Validate required values against AWS secret values only.
-    Values from .env or os.environ cannot satisfy this validation.
+    Validate required values against the supplied configuration source.
     """
  
     effective = _effective_secret_values(secret_values)
@@ -243,8 +242,7 @@ def _validate_required_keys(keys, secret_values: dict) -> None:
  
     if missing:
         raise SecretsConfigError(
-            "Required configuration missing or empty in AWS Secrets "
-            f"Manager: {', '.join(missing)}"
+            f"Required configuration missing or empty: {', '.join(missing)}"
         )
  
  
@@ -305,8 +303,8 @@ def load_configuration(required_aws_keys=None) -> dict:
     Load .env bootstrap settings, then AWS Secrets Manager.
  
     required_aws_keys:
-        Keys that must exist with non-empty values in AWS Secrets Manager.
-        .env values cannot satisfy this requirement.
+        Keys that must exist with non-empty values in AWS Secrets Manager,
+        or in the environment when USE_AWS_SECRETS is false.
     """
  
     global _result, _aws_secret_keys

@@ -51,6 +51,19 @@ customer-managed key is used). An IAM role is the best option.
 Azure app registration: delegated permissions **Mail.ReadWrite** and
 **Mail.Send** (admin consent granted). The redirect URI must match exactly.
 
+## GitHub Actions
+
+The `mail-check` workflow uses GitHub Actions secrets named
+`AISUBREVIEW_TENANT_ID`, `AISUBREVIEW_CLIENT_ID`,
+`AISUBREVIEW_CLIENT_SECRET`, `AISUBREVIEW_REDIRECT_URI`, and
+`AISUBREVIEW_USER_EMAIL`. It also requires `GRAPH_TOKEN_JSON`: sign in once
+with `python -m app.auth.sign_in`, then save the complete contents of the
+generated `aireports_token.json` as that secret. Do not commit the token file.
+If Microsoft later rejects the refresh token, sign in again and update the
+secret with the new token file.
+The workflow runs daily at 00:15 UTC (05:45 Asia/Kolkata) and on pushes to
+`main`; manual runs are available from the Actions tab.
+
 ## 2. Install
 
 ```bash

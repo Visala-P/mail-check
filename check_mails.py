@@ -25,7 +25,6 @@ load_dotenv()
 
 from app.services.mail_service import MailService  # noqa: E402
 
-
 def parse_local(text: str, tz: ZoneInfo) -> datetime:
     for fmt in ("%Y-%m-%d %H:%M", "%Y-%m-%d %H:%M:%S", "%Y-%m-%d"):
         try:
