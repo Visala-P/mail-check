@@ -55,7 +55,7 @@ def _flag(name: str, default: bool) -> bool:
  raw = os.environ.get(name)
 
  if raw is None or not raw.strip():
- return default
+     return default
 
  return raw.strip().lower() not in _OFF
 
