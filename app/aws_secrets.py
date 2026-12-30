@@ -49,14 +49,14 @@ class SecretsConfigError(RuntimeError):
  
  
 def _flag(name: str, default: bool) -> bool:
- raw = os.environ.get(name)
-
- if raw is None or not raw.strip():
- return default
-
- return raw.strip().lower() not in _OFF
-
-
+    raw = os.environ.get(name)
+ 
+    if raw is None or not raw.strip():
+        return default
+ 
+    return raw.strip().lower() not in _OFF
+ 
+ 
 def _read_dotenv() -> None:
     from dotenv import load_dotenv
     load_dotenv()
@@ -343,16 +343,17 @@ def load_configuration(required_aws_keys=None) -> dict:
             }
 
             _result = {
-             "source": "env",
-             "secret": None,
-             "region": None,
-             "loaded": 0,
-             "replaced": [],
-             "skipped": [],
-             "deprecated": [],
-         }
-         return _result
-
+                "source": "env",
+                "source": ".env",
+                "secret": None,
+                "region": None,
+                "loaded": 0,
+                "replaced": [],
+                "skipped": [],
+                "deprecated": [],
+            }
+ 
+            return _result
  
         name = (
             os.environ.get("AWS_SECRET_NAME") or ""
@@ -460,10 +461,10 @@ def load_configuration(required_aws_keys=None) -> dict:
  
  
 def reset_for_tests() -> None:
- """Reset cached configuration. Intended for tests only."""
-
- global _result, _aws_secret_keys
-
- with _lock:
- _result = None
- _aws_secret_keys = set()
+    """Reset cached configuration. Intended for tests only."""
+ 
+    global _result, _aws_secret_keys
+ 
+    with _lock:
+        _result = None
+        _aws_secret_keys = set()
